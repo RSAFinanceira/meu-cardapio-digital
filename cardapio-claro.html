@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio — Café Jardim</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --cor: #2e7d32;
+      --cor-dark: #1b5e20;
+      --cor-light: #c8e6c9;
+      --bg: #f9fbe7;
+      --card-bg: #ffffff;
+      --border: #dcedc8;
+      --shadow: 0 2px 12px rgba(46,125,50,0.08);
+    }
+    header {
+      background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+      color: #1b5e20;
+    }
+    header p.slogan { color: #388e3c; }
+    .header-info { color: #388e3c; }
+    .secao-titulo { border-bottom-color: #c8e6c9; color: #1b5e20; }
+    body { background: #f9fbe7; }
+    .nav-wrap { background: #f1f8e9; border-bottom: 1px solid #dcedc8; }
+    footer { background: #f1f8e9; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-logo" id="logo"></div>
+    <h1 id="nome"></h1>
+    <p class="slogan" id="slogan"></p>
+    <div class="header-info">
+      <span id="horario"></span>
+      <span id="endereco"></span>
+      <span id="telefone"></span>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav id="nav"></nav>
+  </div>
+
+  <main>
+    <div id="cardapio"></div>
+  </main>
+
+  <footer>
+    <p>© 2026 <span id="footer-nome"></span> · Cardápio Digital</p>
+  </footer>
+
+  <button class="fab-qr" id="fab-qr" title="Gerar QR Code">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3 3h7v7H3V3zm1 1v5h5V4H4zm1 1h3v3H5V5zm8-2h7v7h-7V3zm1 1v5h5V4h-5zm1 1h3v3h-3V5zM3 13h7v7H3v-7zm1 1v5h5v-5H4zm1 1h3v3H5v-3zm8 0h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm0 4h2v2h-2v-2zm-4 0h2v2h-2v-2zm2-2h2v2h-2v-2z"/>
+    </svg>
+    <span>QR Code</span>
+  </button>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>📲 QR Code do Cardápio</h3>
+      <p>Escaneie para acessar o cardápio no celular ou imprima para colocar nas mesas</p>
+      <canvas id="qr-canvas"></canvas>
+      <p class="modal-url" id="qr-url"></p>
+      <div>
+        <button class="btn-fechar" id="btn-fechar">Fechar</button>
+        <button class="btn-baixar" id="btn-baixar">⬇ Baixar PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="data-claro.js"></script>
+  <script src="script.js"></script>
+  <script>document.getElementById("footer-nome").textContent = restaurante.nome;</script>
+</body>
+</html>
